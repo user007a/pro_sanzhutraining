@@ -6,7 +6,7 @@
 window.DASHBOARD_DATA = {
   "_meta": {
     "说明": "叁竹教育培训驾驶舱数据源（唯一权威源）。修改本文件后运行 node build-data.js 同步 data.js。",
-    "更新时间": "2026-11-12",
+    "更新时间": "2026-12-08",
     "章节": [
       {
         "标题": "1~9 KPI 卡片定义与数值",
@@ -34,7 +34,8 @@ window.DASHBOARD_DATA = {
       {
         "标题": "12. 订单趋势",
         "键": [
-          "monthlyOrders"
+          "monthlyOrders",
+          "yearlyOrders"
         ]
       },
       {
@@ -166,15 +167,15 @@ window.DASHBOARD_DATA = {
     }
   ],
   "kpiData": {
-    "institutions": 112,
-    "subInstitutionCount": 7,
-    "totalStudents": 5236,
+    "institutions": 140,
+    "subInstitutionCount": 8,
+    "totalStudents": 43208,
     "totalCourses": 393,
-    "totalTeachers": 126,
-    "totalOrders": 7650,
-    "totalAmount": 5338000,
-    "examPassRate": 95.3,
-    "questionBankCount": 82580,
+    "totalTeachers": 102,
+    "totalOrders": 4318,
+    "totalAmount": 8120000,
+    "examPassRate": 97.8,
+    "questionBankCount": 102015,
     "certificates": 4856
   },
   "kpiTrends": {
@@ -187,7 +188,7 @@ window.DASHBOARD_DATA = {
       "trend": "neutral"
     },
     "totalStudents": {
-      "value": "+17.3%",
+      "value": "+8.1%",
       "trend": "up"
     },
     "totalCourses": {
@@ -199,15 +200,15 @@ window.DASHBOARD_DATA = {
       "trend": "up"
     },
     "totalOrders": {
-      "value": "+19.2%",
+      "value": "+56.6%",
       "trend": "up"
     },
     "totalAmount": {
-      "value": "+12.5%",
+      "value": "+41.0%",
       "trend": "up"
     },
     "examPassRate": {
-      "value": "+3.2%",
+      "value": "+0.6%",
       "trend": "up"
     },
     "questionBankCount": {
@@ -222,75 +223,75 @@ window.DASHBOARD_DATA = {
   "staffDistributionData": [
     {
       "name": "讲师",
-      "value": 126
+      "value": 102
     },
     {
       "name": "管理员",
-      "value": 28
+      "value": 10
     },
     {
       "name": "客服",
-      "value": 16
+      "value": 8
     },
     {
       "name": "运营",
-      "value": 24
+      "value": 10
     },
     {
       "name": "其他",
-      "value": 14
+      "value": 10
     }
   ],
   "teacherDistribution": [
     {
       "name": "养老护理员",
-      "teachers": 42
+      "teachers": 36
     },
     {
       "name": "老年人能力评估师",
-      "teachers": 24
-    },
-    {
-      "name": "健康照护师",
-      "teachers": 22
-    },
-    {
-      "name": "长期照护师",
       "teachers": 20
     },
     {
+      "name": "健康照护师",
+      "teachers": 18
+    },
+    {
+      "name": "长期照护师",
+      "teachers": 15
+    },
+    {
       "name": "养老院长特修",
-      "teachers": 11
+      "teachers": 9
     },
     {
       "name": "医疗护理员",
-      "teachers": 7
+      "teachers": 4
     }
   ],
   "departmentData": [
     {
       "name": "教学部",
-      "value": 12
+      "value": 102
     },
     {
       "name": "运营部",
-      "value": 5
+      "value": 10
     },
     {
       "name": "客服部",
-      "value": 5
+      "value": 8
     },
     {
       "name": "财务部",
-      "value": 5
-    },
-    {
-      "name": "人事部",
       "value": 4
     },
     {
+      "name": "人事部",
+      "value": 6
+    },
+    {
       "name": "技术部",
-      "value": 5
+      "value": 10
     }
   ],
   "courseCategories": [
@@ -360,55 +361,97 @@ window.DASHBOARD_DATA = {
   ],
   "monthlyOrders": [
     {
+      "month": "1月",
+      "orders": 125,
+      "amount": 225000
+    },
+    {
+      "month": "2月",
+      "orders": 106,
+      "amount": 190800
+    },
+    {
       "month": "3月",
-      "orders": 620,
-      "amount": 428000
+      "orders": 122,
+      "amount": 219600
     },
     {
       "month": "4月",
-      "orders": 705,
-      "amount": 486000
+      "orders": 137,
+      "amount": 246600
     },
     {
       "month": "5月",
-      "orders": 812,
-      "amount": 562000
+      "orders": 115,
+      "amount": 207000
     },
     {
       "month": "6月",
-      "orders": 935,
-      "amount": 648000
+      "orders": 98,
+      "amount": 176400
     },
     {
       "month": "7月",
-      "orders": 1080,
-      "amount": 748000
+      "orders": 113,
+      "amount": 203400
     },
     {
       "month": "8月",
-      "orders": 1196,
-      "amount": 828000
+      "orders": 128,
+      "amount": 230400
     },
     {
       "month": "9月",
-      "orders": 1124,
-      "amount": 782000
+      "orders": 109,
+      "amount": 196200
     },
     {
       "month": "10月",
-      "orders": 1178,
-      "amount": 856000
+      "orders": 125,
+      "amount": 225000
     },
     {
       "month": "11月",
-      "orders": 1245,
-      "amount": 902000
+      "orders": 141,
+      "amount": 253800
+    },
+    {
+      "month": "12月",
+      "orders": 125,
+      "amount": 225000
+    }
+  ],
+  "yearlyOrders": [
+    {
+      "year": "2022",
+      "orders": 486,
+      "amount": 865080
+    },
+    {
+      "year": "2023",
+      "orders": 654,
+      "amount": 1229520
+    },
+    {
+      "year": "2024",
+      "orders": 812,
+      "amount": 1583400
+    },
+    {
+      "year": "2025",
+      "orders": 922,
+      "amount": 1842800
+    },
+    {
+      "year": "2026",
+      "orders": 1444,
+      "amount": 2599200
     }
   ],
   "orderDynamicList": [
     {
       "title": "养老护理员专业课程",
-      "orderNo": "OD20261112001",
+      "orderNo": "OD20261208001",
       "name": "陈芳",
       "city": "长沙市",
       "amount": 1280,
@@ -416,15 +459,15 @@ window.DASHBOARD_DATA = {
     },
     {
       "title": "健康照护师题库",
-      "orderNo": "OD20261112002",
+      "orderNo": "OD20261208002",
       "name": "易文燕",
       "city": "郴州市",
-      "amount": 299,
+      "amount": 1180,
       "status": "paid"
     },
     {
       "title": "老年人能力评估师课程",
-      "orderNo": "OD20261111003",
+      "orderNo": "OD20261207003",
       "name": "杨育",
       "city": "益阳市",
       "amount": 1500,
@@ -432,15 +475,15 @@ window.DASHBOARD_DATA = {
     },
     {
       "title": "长期照护师课程",
-      "orderNo": "OD20261111004",
+      "orderNo": "OD20261207004",
       "name": "杨玲霞",
       "city": "株洲市",
-      "amount": 980,
+      "amount": 1280,
       "status": "refund"
     },
     {
       "title": "养老护理员题库+课程套餐",
-      "orderNo": "OD20261110005",
+      "orderNo": "OD20261206005",
       "name": "张红艳",
       "city": "衡阳市",
       "amount": 1480,
@@ -448,23 +491,23 @@ window.DASHBOARD_DATA = {
     },
     {
       "title": "养老护理员基础课程",
-      "orderNo": "OD20261110006",
+      "orderNo": "OD20261206006",
       "name": "易侣",
       "city": "岳阳市",
-      "amount": 780,
+      "amount": 1080,
       "status": "paid"
     },
     {
       "title": "老年人能力评估师题库",
-      "orderNo": "OD20261109007",
+      "orderNo": "OD20261205007",
       "name": "毛赞英",
       "city": "常德市",
-      "amount": 399,
+      "amount": 1280,
       "status": "pending"
     },
     {
       "title": "健康照护师进阶课程",
-      "orderNo": "OD20261109008",
+      "orderNo": "OD20261205008",
       "name": "曹友军",
       "city": "邵阳市",
       "amount": 1180,
@@ -474,27 +517,27 @@ window.DASHBOARD_DATA = {
   "orderTypeData": [
     {
       "type": "养老护理员",
-      "orders": 2410,
-      "amount": 1681000,
-      "ratio": 31.5
+      "orders": 1564,
+      "amount": 2955700,
+      "ratio": 36.4
     },
     {
       "type": "老年人能力评估师",
-      "orders": 3580,
-      "amount": 2498000,
-      "ratio": 46.8
+      "orders": 1458,
+      "amount": 2687700,
+      "ratio": 33.1
     },
     {
       "type": "健康照护师",
-      "orders": 1170,
-      "amount": 817000,
-      "ratio": 15.3
+      "orders": 784,
+      "amount": 1453500,
+      "ratio": 17.9
     },
     {
       "type": "长期照护师",
-      "orders": 490,
-      "amount": 342000,
-      "ratio": 6.4
+      "orders": 512,
+      "amount": 1023100,
+      "ratio": 12.6
     }
   ],
   "headquarters": {
@@ -502,7 +545,7 @@ window.DASHBOARD_DATA = {
     "city": "长沙",
     "province": "湖南省",
     "value": 1057,
-    "students": 15860,
+    "students": 16068,
     "lat": 28.23,
     "lng": 112.94
   },
@@ -510,146 +553,58 @@ window.DASHBOARD_DATA = {
     {
       "name": "郴州",
       "province": "湖南省",
-      "value": 683,
-      "students": 10240,
+      "value": 413,
+      "students": 6200,
       "lat": 25.77,
       "lng": 113.02
     },
     {
       "name": "衡阳",
       "province": "湖南省",
-      "value": 565,
-      "students": 8468,
+      "value": 320,
+      "students": 4800,
       "lat": 26.89,
       "lng": 112.57
     },
     {
-      "name": "益阳",
-      "province": "湖南省",
-      "value": 477,
-      "students": 7160,
-      "lat": 28.55,
-      "lng": 112.35
-    },
-    {
       "name": "南昌",
       "province": "江西省",
-      "value": 512,
-      "students": 7680,
+      "value": 307,
+      "students": 4600,
       "lat": 28.68,
       "lng": 115.86
     },
     {
       "name": "赣州",
       "province": "江西省",
-      "value": 361,
-      "students": 5420,
+      "value": 227,
+      "students": 3400,
       "lat": 25.83,
       "lng": 114.94
     },
     {
-      "name": "九江",
-      "province": "江西省",
-      "value": 218,
-      "students": 3264,
-      "lat": 29.71,
-      "lng": 115.99
-    },
-    {
       "name": "北京",
       "province": "北京市",
-      "value": 257,
-      "students": 3860,
+      "value": 173,
+      "students": 2600,
       "lat": 39.92,
       "lng": 116.46
     },
     {
-      "name": "上海",
-      "province": "上海市",
-      "value": 216,
-      "students": 3240,
-      "lat": 31.22,
-      "lng": 121.48
-    },
-    {
       "name": "广州",
       "province": "广东省",
-      "value": 199,
-      "students": 2980,
+      "value": 203,
+      "students": 3040,
       "lat": 23.16,
       "lng": 113.23
     },
     {
-      "name": "深圳",
-      "province": "广东省",
-      "value": 164,
-      "students": 2460,
-      "lat": 22.62,
-      "lng": 114.07
-    },
-    {
       "name": "成都",
       "province": "四川省",
-      "value": 139,
-      "students": 2080,
+      "value": 167,
+      "students": 2500,
       "lat": 30.67,
       "lng": 104.06
-    },
-    {
-      "name": "武汉",
-      "province": "湖北省",
-      "value": 124,
-      "students": 1860,
-      "lat": 30.52,
-      "lng": 114.31
-    },
-    {
-      "name": "杭州",
-      "province": "浙江省",
-      "value": 108,
-      "students": 1620,
-      "lat": 30.26,
-      "lng": 120.19
-    },
-    {
-      "name": "南京",
-      "province": "江苏省",
-      "value": 99,
-      "students": 1480,
-      "lat": 32.04,
-      "lng": 118.78
-    },
-    {
-      "name": "重庆",
-      "province": "重庆市",
-      "value": 88,
-      "students": 1320,
-      "lat": 29.59,
-      "lng": 106.54
-    },
-    {
-      "name": "济南",
-      "province": "山东省",
-      "value": 79,
-      "students": 1180,
-      "lat": 36.65,
-      "lng": 117
-    },
-    {
-      "name": "西安",
-      "province": "陕西省",
-      "value": 71,
-      "students": 1060,
-      "lat": 34.27,
-      "lng": 108.95
-    },
-    {
-      "name": "厦门",
-      "province": "福建省",
-      "value": 39,
-      "students": 588,
-      "lat": 24.47,
-      "lng": 118.1
     }
   ],
   "enrollDynamicList": [
@@ -659,7 +614,7 @@ window.DASHBOARD_DATA = {
       "city": "长沙",
       "course": "养老护理员",
       "progress": 65,
-      "time": "2026-11-12 14:30"
+      "time": "2026-12-08 14:30"
     },
     {
       "name": "罗婉名",
@@ -667,7 +622,7 @@ window.DASHBOARD_DATA = {
       "city": "郴州",
       "course": "健康照护师",
       "progress": 82,
-      "time": "2026-11-12 14:25"
+      "time": "2026-12-08 14:25"
     },
     {
       "name": "刘露莹",
@@ -675,7 +630,7 @@ window.DASHBOARD_DATA = {
       "city": "益阳",
       "course": "老年人能力评估师",
       "progress": 45,
-      "time": "2026-11-12 14:20"
+      "time": "2026-12-08 14:20"
     },
     {
       "name": "李兰艳",
@@ -683,7 +638,7 @@ window.DASHBOARD_DATA = {
       "city": "株洲",
       "course": "长期照护师",
       "progress": 91,
-      "time": "2026-11-12 14:15"
+      "time": "2026-12-08 14:15"
     },
     {
       "name": "蔡晶",
@@ -691,7 +646,7 @@ window.DASHBOARD_DATA = {
       "city": "衡阳",
       "course": "养老护理员",
       "progress": 33,
-      "time": "2026-11-12 14:10"
+      "time": "2026-12-08 14:10"
     },
     {
       "name": "危锦",
@@ -699,7 +654,7 @@ window.DASHBOARD_DATA = {
       "city": "岳阳",
       "course": "健康照护师",
       "progress": 77,
-      "time": "2026-11-11 14:05"
+      "time": "2026-12-07 14:05"
     },
     {
       "name": "许义勇",
@@ -707,7 +662,7 @@ window.DASHBOARD_DATA = {
       "city": "常德",
       "course": "老年人能力评估师",
       "progress": 55,
-      "time": "2026-11-11 14:00"
+      "time": "2026-12-07 14:00"
     },
     {
       "name": "蒋密",
@@ -715,7 +670,7 @@ window.DASHBOARD_DATA = {
       "city": "娄底",
       "course": "养老院长特修",
       "progress": 28,
-      "time": "2026-11-11 13:55"
+      "time": "2026-12-07 13:55"
     },
     {
       "name": "刘晶",
@@ -723,7 +678,7 @@ window.DASHBOARD_DATA = {
       "city": "邵阳",
       "course": "养老护理员",
       "progress": 95,
-      "time": "2026-11-10 13:50"
+      "time": "2026-12-06 13:50"
     },
     {
       "name": "肖力",
@@ -731,7 +686,7 @@ window.DASHBOARD_DATA = {
       "city": "湘潭",
       "course": "医疗护理员",
       "progress": 68,
-      "time": "2026-11-10 13:45"
+      "time": "2026-12-06 13:45"
     },
     {
       "name": "王晓",
@@ -739,7 +694,7 @@ window.DASHBOARD_DATA = {
       "city": "怀化",
       "course": "养老护理员",
       "progress": 42,
-      "time": "2026-11-09 13:40"
+      "time": "2026-12-05 13:40"
     },
     {
       "name": "颜美燕",
@@ -747,7 +702,7 @@ window.DASHBOARD_DATA = {
       "city": "长沙",
       "course": "老年人能力评估师",
       "progress": 73,
-      "time": "2026-11-09 13:35"
+      "time": "2026-12-05 13:35"
     },
     {
       "name": "朱新宇",
@@ -755,7 +710,7 @@ window.DASHBOARD_DATA = {
       "city": "永州",
       "course": "长期照护师",
       "progress": 88,
-      "time": "2026-11-08 13:30"
+      "time": "2026-12-04 13:30"
     },
     {
       "name": "唐金花",
@@ -763,7 +718,7 @@ window.DASHBOARD_DATA = {
       "city": "郴州",
       "course": "健康照护师",
       "progress": 51,
-      "time": "2026-11-08 13:25"
+      "time": "2026-12-04 13:25"
     },
     {
       "name": "李思微",
@@ -771,7 +726,7 @@ window.DASHBOARD_DATA = {
       "city": "益阳",
       "course": "养老护理员",
       "progress": 37,
-      "time": "2026-11-07 13:20"
+      "time": "2026-12-03 13:20"
     },
     {
       "name": "廖玉娜",
@@ -779,7 +734,7 @@ window.DASHBOARD_DATA = {
       "city": "常德",
       "course": "医疗护理员",
       "progress": 62,
-      "time": "2026-11-07 13:15"
+      "time": "2026-12-03 13:15"
     },
     {
       "name": "叶帮玲",
@@ -787,7 +742,7 @@ window.DASHBOARD_DATA = {
       "city": "株洲",
       "course": "长期照护师",
       "progress": 93,
-      "time": "2026-11-06 13:10"
+      "time": "2026-12-02 13:10"
     },
     {
       "name": "李蓓",
@@ -795,7 +750,7 @@ window.DASHBOARD_DATA = {
       "city": "衡阳",
       "course": "养老院长特修",
       "progress": 25,
-      "time": "2026-11-06 13:05"
+      "time": "2026-12-02 13:05"
     },
     {
       "name": "黎宁",
@@ -803,7 +758,7 @@ window.DASHBOARD_DATA = {
       "city": "岳阳",
       "course": "健康照护师",
       "progress": 79,
-      "time": "2026-11-05 13:00"
+      "time": "2026-12-01 13:00"
     },
     {
       "name": "任海兰",
@@ -811,97 +766,105 @@ window.DASHBOARD_DATA = {
       "city": "邵阳",
       "course": "老年人能力评估师",
       "progress": 58,
-      "time": "2026-11-04 12:55"
+      "time": "2026-11-30 12:55"
     }
   ],
   "studentGrowth": [
     {
       "month": "5月",
-      "value": 980
+      "value": 920
     },
     {
       "month": "6月",
-      "value": 1150
+      "value": 850
     },
     {
       "month": "7月",
-      "value": 1320
+      "value": 940
     },
     {
       "month": "8月",
-      "value": 1480
+      "value": 810
     },
     {
       "month": "9月",
-      "value": 1620
+      "value": 890
     },
     {
       "month": "10月",
-      "value": 1780
+      "value": 980
     },
     {
       "month": "11月",
-      "value": 1930
+      "value": 860
+    },
+    {
+      "month": "12月",
+      "value": 930
     }
   ],
   "passRateTrendData": [
     {
       "month": "5月",
-      "rate": 91.3
+      "rate": 97.6
     },
     {
       "month": "6月",
-      "rate": 92.5
+      "rate": 98.5
     },
     {
       "month": "7月",
-      "rate": 93.6
+      "rate": 97.4
     },
     {
       "month": "8月",
-      "rate": 94.5
+      "rate": 98.2
     },
     {
       "month": "9月",
-      "rate": 94.8
+      "rate": 97.3
     },
     {
       "month": "10月",
-      "rate": 94.9
+      "rate": 98.4
     },
     {
       "month": "11月",
-      "rate": 95.1
+      "rate": 97.2
+    },
+    {
+      "month": "12月",
+      "rate": 97.8
     }
   ],
   "examPassData": [
     {
       "type": "养老护理员",
       "total": 320,
-      "pass": 309,
-      "rate": 96.6,
-      "lastRate": 96.1
+      "pass": 314,
+      "rate": 98.1,
+      "lastRate": 97.4
     },
     {
       "type": "老年人能力评估师",
-      "total": 210,
-      "pass": 200,
-      "rate": 95.2,
-      "lastRate": 94.8
+      "total": 230,
+      "pass": 225,
+      "rate": 97.8,
+      "lastRate": 96.9
     },
     {
       "type": "健康照护师",
       "total": 130,
-      "pass": 122,
-      "rate": 93.8,
-      "lastRate": 93.2
+      "pass": 127,
+      "rate": 97.7,
+      "lastRate": 96.8
     },
     {
       "type": "长期照护师",
       "total": 90,
-      "pass": 84,
-      "rate": 93.3,
-      "lastRate": 92.6
+      "pass": 87,
+      "rate": 96.7,
+      "lastRate": 95.9
     }
   ],
   "certificateData": {
@@ -918,33 +881,33 @@ window.DASHBOARD_DATA = {
   "questionBankData": [
     {
       "type": "养老护理员",
-      "count": 21600,
-      "ratio": 26.2,
-      "correctRate": 78
+      "count": 28600,
+      "ratio": 28.1,
+      "correctRate": 100
     },
     {
       "type": "老年人能力评估师",
-      "count": 18600,
-      "ratio": 22.5,
-      "correctRate": 76
+      "count": 23800,
+      "ratio": 23.3,
+      "correctRate": 100
     },
     {
       "type": "健康照护师",
-      "count": 16400,
-      "ratio": 19.9,
-      "correctRate": 75
+      "count": 19800,
+      "ratio": 19.4,
+      "correctRate": 100
     },
     {
       "type": "长期照护师",
-      "count": 13900,
-      "ratio": 16.8,
-      "correctRate": 74
+      "count": 16215,
+      "ratio": 15.9,
+      "correctRate": 100
     },
     {
       "type": "医疗护理员",
-      "count": 12080,
-      "ratio": 14.6,
-      "correctRate": 72
+      "count": 13600,
+      "ratio": 13.3,
+      "correctRate": 100
     }
   ],
   "newsList": [
@@ -953,35 +916,49 @@ window.DASHBOARD_DATA = {
       "tag": "政策解读",
       "tagClass": "policy",
       "author": "管理员",
-      "date": "2026-11-12"
+      "date": "2026-12-08"
+    },
+    {
+      "title": "2026年养老护理员职业技能大赛报名通道正式开启",
+      "tag": "平台公告",
+      "tagClass": "announcement",
+      "author": "管理员",
+      "date": "2026-12-06"
     },
     {
       "title": "养老护理员职业资格考试备考指南",
       "tag": "备考指南",
       "tagClass": "guide",
       "author": "讲师团队",
-      "date": "2026-11-08"
+      "date": "2026-12-04"
     },
     {
       "title": "叁竹培训新增长期照护师精品课程上线",
       "tag": "平台公告",
       "tagClass": "announcement",
       "author": "管理员",
-      "date": "2026-11-04"
+      "date": "2026-11-30"
+    },
+    {
+      "title": "长期照护师就业前景与薪酬水平分析报告发布",
+      "tag": "行业动态",
+      "tagClass": "industry",
+      "author": "编辑",
+      "date": "2026-11-27"
     },
     {
       "title": "老年人能力评估师证书含金量再提升",
       "tag": "行业动态",
       "tagClass": "industry",
       "author": "编辑",
-      "date": "2026-10-29"
+      "date": "2026-11-24"
     },
     {
       "title": "在线学习平台新增错题本功能说明",
       "tag": "功能更新",
       "tagClass": "update",
       "author": "技术团队",
-      "date": "2026-10-24"
+      "date": "2026-11-19"
     }
   ]
 };

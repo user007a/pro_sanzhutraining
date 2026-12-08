@@ -212,7 +212,7 @@
             <h1><i class="fas fa-graduation-cap" style="color:#2b6e3c;"></i> 叁竹教育培训驾驶舱</h1>
             <p><i class="fas fa-chart-line"></i> 一站式培训管理 <i class="fas fa-circle" style="font-size:0.35rem;"></i> <i class="fas fa-bullseye"></i> 数据驱动决策 <i class="fas fa-circle" style="font-size:0.35rem;"></i> <i class="fas fa-microchip-ai"></i> 智慧赋能教育</p>
         </div>
-        <div class="date-badge" id="dateBadge"><i class="far fa-calendar-alt"></i> <span id="currentDate">2026年11月12日</span></div>
+        <div class="date-badge" id="dateBadge"><i class="far fa-calendar-alt"></i> <span id="currentDate">2026年12月8日</span></div>
     </div>
 
     <div class="kpi-grid" id="kpiContainer"></div>
@@ -282,7 +282,7 @@
     </div>
 
     <div class="footer-note">
-        数据更新时间: <span id="updateTime">2026-11-12 14:30:00</span> | 叁竹培训在线学习平台 | 版权所有
+        数据更新时间: <span id="updateTime">2026-12-08 09:00:00</span> | 叁竹培训在线学习平台 | 版权所有
     </div>
 </div>
 
@@ -352,8 +352,9 @@
             totalCourses: D.courseCategories.reduce(function(s, i) { return s + i.value; }, 0),
             questionBankCount: D.kpiData.questionBankCount,
             examPassRate: calculatePassRate(D.examPassData),
-            totalOrders: D.monthlyOrders.reduce(function(s, i) { return s + i.orders; }, 0),
-            totalAmount: D.monthlyOrders.reduce(function(s, i) { return s + i.amount; }, 0),
+            // 订单总数/订单金额为历年累计口径，直接取 kpiData，不与2026年订单趋势联动
+            totalOrders: D.kpiData.totalOrders,
+            totalAmount: D.kpiData.totalAmount,
             certificates: D.kpiData.certificates
         };
     }
@@ -525,7 +526,7 @@
             tooltip: { trigger: 'axis', backgroundColor: 'rgba(255,255,255,0.95)', borderColor: '#e2e8f0', borderWidth: 1, padding: [12,16], textStyle: { color: '#1e293b', fontSize: 13 }, formatter: '{b}<br/>{a}: {c}%' },
             grid: { left: '3%', right: '4%', bottom: '15%', top: '10%', containLabel: true },
             xAxis: { type: 'category', data: D.passRateTrendData.map(function(i) { return i.month; }), axisLabel: { fontSize: 11, color: '#475569' }, axisLine: { lineStyle: { color: '#e2e8f0' } }, axisTick: { show: false } },
-            yAxis: { type: 'value', min: 70, max: 100, axisLabel: { fontSize: 11, color: '#64748b', formatter: '{value}%' }, axisLine: { show: false }, axisTick: { show: false }, splitLine: { lineStyle: { color: '#f1f5f9', type: 'dashed' } } },
+            yAxis: { type: 'value', min: 95, max: 100, axisLabel: { fontSize: 11, color: '#64748b', formatter: '{value}%' }, axisLine: { show: false }, axisTick: { show: false }, splitLine: { lineStyle: { color: '#f1f5f9', type: 'dashed' } } },
             color: ['#22c55e'],
             series: [{ name: '通过率', type: 'line', smooth: true, data: D.passRateTrendData.map(function(i) { return i.rate; }), lineStyle: { width: 3 }, itemStyle: { color: '#22c55e', borderRadius: [4,4,0,0] } }]
         });
@@ -643,7 +644,7 @@
 
         if (title === '机构人数') {
             chartId = 'modalPersonnelChart';
-            content = '<div class="modal-summary"><div class="modal-summary-item"><div class="modal-summary-value">208</div><div class="modal-summary-label">总人数</div></div><div class="modal-summary-item"><div class="modal-summary-value">126</div><div class="modal-summary-label">讲师</div></div><div class="modal-summary-item"><div class="modal-summary-value">28</div><div class="modal-summary-label">管理员</div></div><div class="modal-summary-item"><div class="modal-summary-value">54</div><div class="modal-summary-label">其他</div></div></div><div id="' + chartId + '" class="chart-box" style="height:250px;margin:20px 0;"></div><table class="modal-table"><thead><tr><th>部门</th><th>人数</th><th>占比</th></tr></thead><tbody>';
+            content = '<div class="modal-summary"><div class="modal-summary-item"><div class="modal-summary-value">140</div><div class="modal-summary-label">总人数</div></div><div class="modal-summary-item"><div class="modal-summary-value">102</div><div class="modal-summary-label">讲师</div></div><div class="modal-summary-item"><div class="modal-summary-value">10</div><div class="modal-summary-label">管理员</div></div><div class="modal-summary-item"><div class="modal-summary-value">28</div><div class="modal-summary-label">其他</div></div></div><div id="' + chartId + '" class="chart-box" style="height:250px;margin:20px 0;"></div><table class="modal-table"><thead><tr><th>部门</th><th>人数</th><th>占比</th></tr></thead><tbody>';
             var total = D.departmentData.reduce(function(s,i){return s+i.value;},0);
             D.departmentData.forEach(function(d) { content += '<tr><td>' + d.name + '</td><td>' + d.value + '</td><td>' + (d.value/total*100).toFixed(1) + '%</td></tr>'; });
             content += '</tbody></table>';
@@ -657,7 +658,7 @@
         } else if (title === '学员总数') {
             chartId = 'studentChart';
             var kpiVals = calculateKPIData();
-            content = '<div class="modal-summary"><div class="modal-summary-item"><div class="modal-summary-value">' + kpiVals.totalStudents.toLocaleString() + '</div><div class="modal-summary-label">总学员</div></div><div class="modal-summary-item"><div class="modal-summary-value">23,856</div><div class="modal-summary-label">已购课</div></div><div class="modal-summary-item"><div class="modal-summary-value">1,380</div><div class="modal-summary-label">在读</div></div></div><div id="' + chartId + '" class="chart-box" style="height:250px;margin:20px 0;"></div><table class="modal-table"><thead><tr><th>月份</th><th>新增学员</th><th>增长率</th></tr></thead><tbody>';
+            content = '<div class="modal-summary"><div class="modal-summary-item"><div class="modal-summary-value">' + kpiVals.totalStudents.toLocaleString() + '</div><div class="modal-summary-label">总学员</div></div><div class="modal-summary-item"><div class="modal-summary-value">31,328</div><div class="modal-summary-label">已购课</div></div><div class="modal-summary-item"><div class="modal-summary-value">11,880</div><div class="modal-summary-label">在读</div></div></div><div id="' + chartId + '" class="chart-box" style="height:250px;margin:20px 0;"></div><table class="modal-table"><thead><tr><th>月份</th><th>新增学员</th><th>增长率</th></tr></thead><tbody>';
             var prev = 0;
             D.studentGrowth.forEach(function(g, i) {
                 var rate = i === 0 ? '-' : ((g.value - prev) / prev * 100).toFixed(1) + '%';
@@ -667,7 +668,7 @@
             content += '</tbody></table>';
         } else if (title === '讲师数量') {
             chartId = 'teacherChart';
-            content = '<div class="modal-summary"><div class="modal-summary-value">126</div><div class="modal-summary-label">讲师总数</div></div><div id="' + chartId + '" class="chart-box" style="height:250px;margin:20px 0;"></div><table class="modal-table"><thead><tr><th>工种</th><th>讲师数</th><th>课程数</th></tr></thead><tbody>';
+            content = '<div class="modal-summary"><div class="modal-summary-value">102</div><div class="modal-summary-label">讲师总数</div></div><div id="' + chartId + '" class="chart-box" style="height:250px;margin:20px 0;"></div><table class="modal-table"><thead><tr><th>工种</th><th>讲师数</th><th>课程数</th></tr></thead><tbody>';
             D.teacherDistribution.forEach(function(t, i) { content += '<tr><td>' + t.name + '</td><td>' + t.teachers + '</td><td>' + D.courseCategories[i].value + '</td></tr>'; });
             content += '</tbody></table>';
         } else if (title === '课程总数') {
@@ -679,23 +680,23 @@
         } else if (title === '题库总量') {
             chartId = 'questionChart';
             var qbTotal = D.questionBankData.reduce(function(s, q) { return s + q.count; }, 0);
-            content = '<div class="modal-summary"><div class="modal-summary-item"><div class="modal-summary-value">' + qbTotal.toLocaleString() + '</div><div class="modal-summary-label">题库总量</div></div><div class="modal-summary-item"><div class="modal-summary-value">21,600</div><div class="modal-summary-label">养老护理员</div></div><div class="modal-summary-item"><div class="modal-summary-value">18,600</div><div class="modal-summary-label">老年人能力评估师</div></div></div><div id="' + chartId + '" class="chart-box" style="height:250px;margin:20px 0;"></div><table class="modal-table"><thead><tr><th>课程类型</th><th>题目数</th><th>占比</th><th>正确率</th></tr></thead><tbody>';
+            content = '<div class="modal-summary"><div class="modal-summary-item"><div class="modal-summary-value">' + qbTotal.toLocaleString() + '</div><div class="modal-summary-label">题库总量</div></div><div class="modal-summary-item"><div class="modal-summary-value">28,600</div><div class="modal-summary-label">养老护理员</div></div><div class="modal-summary-item"><div class="modal-summary-value">23,800</div><div class="modal-summary-label">老年人能力评估师</div></div></div><div id="' + chartId + '" class="chart-box" style="height:250px;margin:20px 0;"></div><table class="modal-table"><thead><tr><th>课程类型</th><th>题目数</th><th>占比</th><th>覆盖率</th></tr></thead><tbody>';
             D.questionBankData.forEach(function(q) { content += '<tr><td>' + q.type + '</td><td>' + q.count.toLocaleString() + '</td><td>' + q.ratio + '%</td><td>' + q.correctRate + '%</td></tr>'; });
             content += '</tbody></table>';
         } else if (title === '考试通过率') {
             chartId = 'modalPassRateChart';
-            content = '<div class="modal-summary"><div class="modal-summary-item"><div class="modal-summary-value">95.3%</div><div class="modal-summary-label">总体通过率</div></div><div class="modal-summary-item"><div class="modal-summary-value">+3.2%</div><div class="modal-summary-label">环比增长</div></div><div class="modal-summary-item"><div class="modal-summary-value">4,856</div><div class="modal-summary-label">累计通过</div></div></div><div id="' + chartId + '" class="chart-box" style="height:250px;margin:20px 0;"></div><table class="modal-table"><thead><tr><th>工种</th><th>参考人数</th><th>通过人数</th><th>本次通过率</th><th>上月通过率</th></tr></thead><tbody>';
+            content = '<div class="modal-summary"><div class="modal-summary-item"><div class="modal-summary-value">97.8%</div><div class="modal-summary-label">总体通过率</div></div><div class="modal-summary-item"><div class="modal-summary-value">+1.2%</div><div class="modal-summary-label">环比增长</div></div><div class="modal-summary-item"><div class="modal-summary-value">42,054</div><div class="modal-summary-label">累计通过</div></div></div><div id="' + chartId + '" class="chart-box" style="height:250px;margin:20px 0;"></div><table class="modal-table"><thead><tr><th>工种</th><th>参考人数</th><th>通过人数</th><th>本次通过率</th><th>上月通过率</th></tr></thead><tbody>';
             D.examPassData.forEach(function(e) { content += '<tr><td>' + e.type + '</td><td>' + e.total + '</td><td>' + e.pass + '</td><td>' + e.rate + '%</td><td>' + e.lastRate + '%</td></tr>'; });
             content += '</tbody></table>';
         } else if (title === '订单总数') {
             chartId = 'orderCountChart';
-            content = '<div class="modal-summary"><div class="modal-summary-item"><div class="modal-summary-value">23,856</div><div class="modal-summary-label">总订单</div></div><div class="modal-summary-item"><div class="modal-summary-value">22,420</div><div class="modal-summary-label">已支付</div></div><div class="modal-summary-item"><div class="modal-summary-value">1,436</div><div class="modal-summary-label">待支付</div></div></div><div id="' + chartId + '" class="chart-box" style="height:250px;margin:20px 0;"></div><table class="modal-table"><thead><tr><th>月份</th><th>订单数</th><th>金额(万)</th></tr></thead><tbody>';
-            D.monthlyOrders.forEach(function(o) { content += '<tr><td>' + o.month + '</td><td>' + o.orders.toLocaleString() + '</td><td>' + (o.amount/10000).toFixed(1) + '</td></tr>'; });
+            content = '<div class="modal-summary"><div class="modal-summary-item"><div class="modal-summary-value">4,318</div><div class="modal-summary-label">总订单</div></div><div class="modal-summary-item"><div class="modal-summary-value">4,106</div><div class="modal-summary-label">已支付</div></div><div class="modal-summary-item"><div class="modal-summary-value">212</div><div class="modal-summary-label">待支付</div></div></div><div id="' + chartId + '" class="chart-box" style="height:250px;margin:20px 0;"></div><table class="modal-table"><thead><tr><th>年份</th><th>订单数</th><th>金额(万)</th></tr></thead><tbody>';
+            D.yearlyOrders.forEach(function(o) { content += '<tr><td>' + o.year + '年</td><td>' + o.orders.toLocaleString() + '</td><td>' + (o.amount/10000).toFixed(1) + '</td></tr>'; });
             content += '</tbody></table>';
         } else if (title === '订单金额' || title === '订单金额（万）') {
             chartId = 'orderAmountChart';
-            var totalAmt = D.monthlyOrders.reduce(function(s,i){return s+i.amount;},0);
-            content = '<div class="modal-summary"><div class="modal-summary-item"><div class="modal-summary-value">¥' + (totalAmt/10000).toFixed(1) + '万</div><div class="modal-summary-label">总金额</div></div><div class="modal-summary-item"><div class="modal-summary-value">¥271.2万</div><div class="modal-summary-label">本月</div></div><div class="modal-summary-item"><div class="modal-summary-value">+12.5%</div><div class="modal-summary-label">同比增长</div></div></div><div id="' + chartId + '" class="chart-box" style="height:250px;margin:20px 0;"></div><table class="modal-table"><thead><tr><th>课程类型</th><th>订单数</th><th>金额(万)</th><th>占比</th></tr></thead><tbody>';
+            var totalAmt = D.kpiData.totalAmount;
+            content = '<div class="modal-summary"><div class="modal-summary-item"><div class="modal-summary-value">¥' + (totalAmt/10000).toFixed(1) + '万</div><div class="modal-summary-label">历年总金额</div></div><div class="modal-summary-item"><div class="modal-summary-value">¥22.5万</div><div class="modal-summary-label">本月</div></div><div class="modal-summary-item"><div class="modal-summary-value">+41.0%</div><div class="modal-summary-label">同比增长</div></div></div><div id="' + chartId + '" class="chart-box" style="height:250px;margin:20px 0;"></div><table class="modal-table"><thead><tr><th>课程类型</th><th>订单数</th><th>金额(万)</th><th>占比</th></tr></thead><tbody>';
             D.orderTypeData.forEach(function(o) { content += '<tr><td>' + o.type + '</td><td>' + o.orders.toLocaleString() + '</td><td>' + (o.amount/10000).toFixed(1) + '</td><td>' + o.ratio + '%</td></tr>'; });
             content += '</tbody></table>';
         } else {
@@ -727,7 +728,7 @@
         } else if (title === '考试通过率') {
             c.setOption({ tooltip:{trigger:'axis'}, grid:{left:'3%',right:'4%',bottom:'3%',containLabel:true}, xAxis:{type:'category',data:D.examPassData.map(function(i){return i.type;}),axisLabel:{fontSize:11}}, yAxis:{type:'value',min:70,max:100,axisLabel:{fontSize:11,formatter:'{value}%'}}, color:['#2b6e3c','#4ade80','#86efac','#bbf7d0'], series:[{name:'本次',type:'bar',data:D.examPassData.map(function(i){return i.rate;}),itemStyle:{borderRadius:[4,4,0,0]}},{name:'上月',type:'bar',data:D.examPassData.map(function(i){return i.lastRate;}),itemStyle:{borderRadius:[4,4,0,0]}}] });
         } else if (title === '订单总数') {
-            c.setOption({ tooltip:{trigger:'axis'}, xAxis:{type:'category',data:D.monthlyOrders.map(function(i){return i.month;})}, yAxis:{type:'value'}, color:['#2b6e3c'], series:[{type:'line',smooth:true,data:D.monthlyOrders.map(function(i){return i.orders;}),areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'rgba(43,110,60,0.3)'},{offset:1,color:'rgba(43,110,60,0.05)'}])}}] });
+            c.setOption({ tooltip:{trigger:'axis'}, grid:{left:'3%',right:'4%',bottom:'3%',containLabel:true}, xAxis:{type:'category',data:D.yearlyOrders.map(function(i){return i.year+'年';}),axisLabel:{fontSize:11}}, yAxis:{type:'value'}, color:['#2b6e3c'], series:[{name:'订单数',type:'bar',barWidth:'45%',data:D.yearlyOrders.map(function(i){return i.orders;}),itemStyle:{borderRadius:[4,4,0,0]}}] });
         } else if (title === '订单金额' || title === '订单金额（万）') {
             c.setOption({ tooltip:{trigger:'item'}, color:['#2b6e3c','#4ade80','#86efac','#bbf7d0'], series:[{type:'pie',radius:['40%','70%'],data:D.orderTypeData.map(function(i){return{value:i.amount,name:i.type};})}] });
         }
