@@ -235,7 +235,7 @@
 
         <div class="center-col">
             <div class="card center-map-card">
-                <div class="card-header"><span><i class="fas fa-map"></i> 分支机构分布</span><span style="font-size:0.8rem;color:#64748b;">全国布局</span></div>
+                <div class="card-header"><span><i class="fas fa-map"></i> 全国B端合作机构分布</span><span id="mapSubtitle" style="font-size:0.8rem;color:#64748b;">265家 · 全国布局</span></div>
                 <div id="chinaMap"></div>
                 <div class="map-legend" id="mapLegend"></div>
             </div>
@@ -306,10 +306,10 @@
     var D = window.DASHBOARD_DATA || null;
 
     // ==================== 辅助计算函数 ====================
-    // 总部 + 分校，按学员数从高到低排序，统一补齐 orgName / city 字段
+    // 总部 + 各地合作机构，按学员数从高到低排序，统一补齐 orgName / city 字段
     function getBranchList() {
         return [D.headquarters].concat(D.mapData.map(function(i) {
-            return { orgName: '叁竹培训' + i.name + '分校', city: i.name, province: i.province, value: i.value, students: i.students };
+            return { orgName: '合作机构-' + i.name, city: i.name, province: i.province, value: i.value, students: i.students };
         })).sort(function(a, b) { return b.students - a.students; });
     }
 
@@ -346,7 +346,7 @@
     function calculateKPIData() {
         return {
             institutions: D.kpiData.institutions,
-            subInstitutionCount: getBranchList().length,
+            subInstitutionCount: getBranchList().reduce(function(s, i) { return s + i.value; }, 0),
             totalStudents: getBranchList().reduce(function(s, i) { return s + i.students; }, 0),
             totalTeachers: D.kpiData.totalTeachers,
             totalCourses: D.courseCategories.reduce(function(s, i) { return s + i.value; }, 0),
@@ -537,7 +537,9 @@
         if (!el) return;
         var share = getProvinceShare();
         var html = '<div class="map-legend-item"><span class="map-legend-dot hq"></span>总部</div>'
-                 + '<div class="map-legend-item"><span class="map-legend-dot branch"></span>分支机构</div>';
+                 + '<div class="map-legend-item"><span class="map-legend-dot branch"></span>合作机构</div>';
+        var sub = document.getElementById('mapSubtitle');
+        if (sub) sub.textContent = getBranchList().reduce(function(s, i) { return s + i.value; }, 0) + '家 · 全国布局';
         // 只列湖南、江西两个重点省份，其余合并为“其他省份”，与业务口径一致
         var top = share.slice(0, 2);
         top.forEach(function(s) {
@@ -568,22 +570,22 @@
             tooltip: { trigger: 'item', backgroundColor: 'rgba(255,255,255,0.95)', borderColor: '#e2e8f0', borderWidth: 1, padding: [12,16], textStyle: { color: '#1e293b', fontSize: 13 },
                 formatter: function(p) {
                     var s = share.filter(function(i) { return i.name === p.name; })[0];
-                    if (p.data && p.data.orgName) return '<div style="font-weight:600;margin-bottom:4px;">' + p.data.orgName + '</div><div>所在城市: ' + p.data.city + '</div><div>学员数量: ' + p.data.students.toLocaleString() + '人</div>';
+                    if (p.data && p.data.orgName) return '<div style="font-weight:600;margin-bottom:4px;">' + p.data.orgName + '</div><div>所在城市: ' + p.data.city + '</div><div>合作机构数: ' + p.data.count + '家</div><div>学员数量: ' + p.data.students.toLocaleString() + '人</div>';
                     if (s) return '<div style="font-weight:600;margin-bottom:4px;">' + p.name + '</div><div>学员数量: ' + s.value.toLocaleString() + '人</div><div>占比: ' + s.ratio + '%</div>';
-                    return '<div style="font-weight:600;margin-bottom:4px;">' + p.name + '</div><div>暂未设立分支机构</div>';
+                    return '<div style="font-weight:600;margin-bottom:4px;">' + p.name + '</div><div>暂无合作机构</div>';
                 }
             },
             geo: { map: 'china', roam: true, zoom: 1.2, label: { show: true, fontSize: 10, color: '#475569' }, itemStyle: { areaColor: '#f8fafc', borderColor: '#cbd5e1', borderWidth: 1 }, emphasis: { itemStyle: { areaColor: '#fde68a', borderColor: '#22c55e' } }, regions: regions },
             series: [
-                { name: '分校分布', type: 'scatter', coordinateSystem: 'geo', symbolSize: function(v) { return Math.max(8, Math.sqrt(v[2]) * 1.2); },
+                { name: '合作机构分布', type: 'scatter', coordinateSystem: 'geo', symbolSize: function(v) { return Math.max(8, Math.sqrt(v[2]) * 3); },
                     itemStyle: { color: '#2b6e3c', borderColor: '#fff', borderWidth: 1.5, shadowBlur: 8, shadowColor: 'rgba(43,110,60,0.5)' },
-                    data: D.mapData.map(function(i) { return { name: i.province, value: [i.lng, i.lat, i.value], city: i.name, orgName: '叁竹培训' + i.name + '分校', students: i.students }; })
+                    data: D.mapData.map(function(i) { return { name: i.province, value: [i.lng, i.lat, i.value], city: i.name, orgName: '合作机构-' + i.name, count: i.value, students: i.students }; })
                 },
                 { name: '总部', type: 'scatter', coordinateSystem: 'geo', symbolSize: 28,
                     label: { show: true, formatter: '总部', fontSize: 11, fontWeight: 'bold', color: '#dc2626' },
                     emphasis: { label: { show: true, formatter: '湖南长沙总部', fontSize: 12 } },
                     itemStyle: { color: '#dc2626', shadowBlur: 15, shadowColor: 'rgba(220,38,38,0.7)', borderColor: '#fff', borderWidth: 3 },
-                    data: [{ name: D.headquarters.province, value: [D.headquarters.lng, D.headquarters.lat, D.headquarters.value], city: D.headquarters.city, orgName: D.headquarters.orgName, students: D.headquarters.students }]
+                    data: [{ name: D.headquarters.province, value: [D.headquarters.lng, D.headquarters.lat, D.headquarters.value], city: D.headquarters.city, orgName: D.headquarters.orgName, count: D.headquarters.value, students: D.headquarters.students }]
                 }
             ]
         });
@@ -648,12 +650,13 @@
             var total = D.departmentData.reduce(function(s,i){return s+i.value;},0);
             D.departmentData.forEach(function(d) { content += '<tr><td>' + d.name + '</td><td>' + d.value + '</td><td>' + (d.value/total*100).toFixed(1) + '%</td></tr>'; });
             content += '</tbody></table>';
-        } else if (title === '子机构个数') {
+        } else if (title === 'B端合作机构') {
             chartId = 'branchChart';
             var branchList = getBranchList();
             var tStudents = branchList.reduce(function(s,i){return s+i.students;},0);
-            content = '<div class="modal-summary"><div class="modal-summary-item"><div class="modal-summary-value">' + branchList.length + '</div><div class="modal-summary-label">子机构数</div></div><div class="modal-summary-item"><div class="modal-summary-value">' + tStudents.toLocaleString() + '</div><div class="modal-summary-label">总学员</div></div><div class="modal-summary-item"><div class="modal-summary-value">' + Math.round(tStudents/branchList.length).toLocaleString() + '</div><div class="modal-summary-label">平均学员</div></div></div><div id="' + chartId + '" class="chart-box" style="height:250px;margin:20px 0;"></div><table class="modal-table"><thead><tr><th>子机构</th><th>所在城市</th><th>省份</th><th>学员数</th><th>状态</th></tr></thead><tbody>';
-            branchList.forEach(function(b) { content += '<tr><td>' + b.orgName + '</td><td>' + b.city + '</td><td>' + b.province + '</td><td>' + b.students.toLocaleString() + '</td><td>正常</td></tr>'; });
+            var tOrgs = branchList.reduce(function(s,i){return s+i.value;},0);
+            content = '<div class="modal-summary"><div class="modal-summary-item"><div class="modal-summary-value">' + tOrgs + '</div><div class="modal-summary-label">合作机构数</div></div><div class="modal-summary-item"><div class="modal-summary-value">' + tStudents.toLocaleString() + '</div><div class="modal-summary-label">总学员</div></div><div class="modal-summary-item"><div class="modal-summary-value">' + Math.round(tStudents/tOrgs).toLocaleString() + '</div><div class="modal-summary-label">平均每家学员</div></div></div><div id="' + chartId + '" class="chart-box" style="height:250px;margin:20px 0;"></div><table class="modal-table"><thead><tr><th>合作机构</th><th>所在城市</th><th>省份</th><th>合作机构数</th><th>学员数</th><th>状态</th></tr></thead><tbody>';
+            branchList.forEach(function(b) { content += '<tr><td>' + b.orgName + '</td><td>' + b.city + '</td><td>' + b.province + '</td><td>' + b.value + '家</td><td>' + b.students.toLocaleString() + '</td><td>正常</td></tr>'; });
             content += '</tbody></table>';
         } else if (title === '学员总数') {
             chartId = 'studentChart';
@@ -696,7 +699,7 @@
         } else if (title === '订单金额' || title === '订单金额（万）') {
             chartId = 'orderAmountChart';
             var totalAmt = D.kpiData.totalAmount;
-            content = '<div class="modal-summary"><div class="modal-summary-item"><div class="modal-summary-value">¥' + (totalAmt/10000).toFixed(1) + '万</div><div class="modal-summary-label">历年总金额</div></div><div class="modal-summary-item"><div class="modal-summary-value">¥22.5万</div><div class="modal-summary-label">本月</div></div><div class="modal-summary-item"><div class="modal-summary-value">+41.0%</div><div class="modal-summary-label">同比增长</div></div></div><div id="' + chartId + '" class="chart-box" style="height:250px;margin:20px 0;"></div><table class="modal-table"><thead><tr><th>课程类型</th><th>订单数</th><th>金额(万)</th><th>占比</th></tr></thead><tbody>';
+            content = '<div class="modal-summary"><div class="modal-summary-item"><div class="modal-summary-value">¥' + (totalAmt/10000).toFixed(1) + '万</div><div class="modal-summary-label">历年总金额</div></div><div class="modal-summary-item"><div class="modal-summary-value">¥23.3万</div><div class="modal-summary-label">本月</div></div><div class="modal-summary-item"><div class="modal-summary-value">+34.1%</div><div class="modal-summary-label">同比增长</div></div></div><div id="' + chartId + '" class="chart-box" style="height:250px;margin:20px 0;"></div><table class="modal-table"><thead><tr><th>课程类型</th><th>订单数</th><th>金额(万)</th><th>占比</th></tr></thead><tbody>';
             D.orderTypeData.forEach(function(o) { content += '<tr><td>' + o.type + '</td><td>' + o.orders.toLocaleString() + '</td><td>' + (o.amount/10000).toFixed(1) + '</td><td>' + o.ratio + '%</td></tr>'; });
             content += '</tbody></table>';
         } else {
@@ -715,8 +718,8 @@
 
         if (title === '机构人数') {
             c.setOption({ tooltip:{trigger:'axis'}, grid:{left:'3%',right:'4%',bottom:'3%',containLabel:true}, xAxis:{type:'category',data:D.departmentData.map(function(i){return i.name;}),axisLabel:{rotate:30,fontSize:11}}, yAxis:{type:'value'}, color:['#2b6e3c'], series:[{type:'bar',data:D.departmentData.map(function(i){return i.value;}),itemStyle:{borderRadius:[4,4,0,0]}}] });
-        } else if (title === '子机构个数') {
-            c.setOption({ tooltip:{trigger:'axis'}, grid:{left:'3%',right:'4%',bottom:'3%',containLabel:true}, xAxis:{type:'category',data:getBranchList().map(function(i){return i.city;}),axisLabel:{rotate:45,fontSize:10}}, yAxis:{type:'value'}, color:['#2b6e3c'], series:[{type:'bar',data:getBranchList().map(function(i){return i.students;}),itemStyle:{borderRadius:[4,4,0,0]}}] });
+        } else if (title === 'B端合作机构') {
+            c.setOption({ tooltip:{trigger:'axis'}, grid:{left:'3%',right:'4%',bottom:'3%',containLabel:true}, xAxis:{type:'category',data:getBranchList().map(function(i){return i.city;}),axisLabel:{rotate:45,fontSize:10}}, yAxis:{type:'value'}, color:['#2b6e3c'], series:[{name:'合作机构数',type:'bar',data:getBranchList().map(function(i){return i.value;}),itemStyle:{borderRadius:[4,4,0,0]}}] });
         } else if (title === '学员总数') {
             c.setOption({ tooltip:{trigger:'axis'}, xAxis:{type:'category',data:D.studentGrowth.map(function(i){return i.month;})}, yAxis:{type:'value'}, color:['#2b6e3c'], series:[{type:'line',smooth:true,data:D.studentGrowth.map(function(i){return i.value;}),areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'rgba(43,110,60,0.3)'},{offset:1,color:'rgba(43,110,60,0.05)'}])}}] });
         } else if (title === '讲师数量') {

@@ -46,7 +46,7 @@ window.DASHBOARD_DATA = {
         ]
       },
       {
-        "标题": "14. 分支机构分布",
+        "标题": "14. 全国B端合作机构分布",
         "键": [
           "headquarters",
           "mapData"
@@ -93,9 +93,9 @@ window.DASHBOARD_DATA = {
     },
     {
       "id": "subInstitutions",
-      "title": "子机构个数",
+      "title": "B端合作机构",
       "dataKey": "subInstitutionCount",
-      "unit": "个",
+      "unit": "家",
       "icon": "fas fa-building",
       "theme": "theme-primary",
       "decimals": 0
@@ -168,12 +168,12 @@ window.DASHBOARD_DATA = {
   ],
   "kpiData": {
     "institutions": 140,
-    "subInstitutionCount": 8,
+    "subInstitutionCount": 265,
     "totalStudents": 43208,
     "totalCourses": 393,
     "totalTeachers": 102,
     "totalOrders": 4318,
-    "totalAmount": 8120000,
+    "totalAmount": 7040100,
     "examPassRate": 97.8,
     "questionBankCount": 102015,
     "certificates": 4856
@@ -184,8 +184,8 @@ window.DASHBOARD_DATA = {
       "trend": "up"
     },
     "subInstitutionCount": {
-      "value": "",
-      "trend": "neutral"
+      "value": "+18.3%",
+      "trend": "up"
     },
     "totalStudents": {
       "value": "+8.1%",
@@ -200,11 +200,11 @@ window.DASHBOARD_DATA = {
       "trend": "up"
     },
     "totalOrders": {
-      "value": "+56.6%",
+      "value": "+2.8%",
       "trend": "up"
     },
     "totalAmount": {
-      "value": "+41.0%",
+      "value": "+34.1%",
       "trend": "up"
     },
     "examPassRate": {
@@ -363,89 +363,89 @@ window.DASHBOARD_DATA = {
     {
       "month": "1月",
       "orders": 125,
-      "amount": 225000
+      "amount": 233750
     },
     {
       "month": "2月",
       "orders": 106,
-      "amount": 190800
+      "amount": 198220
     },
     {
       "month": "3月",
       "orders": 122,
-      "amount": 219600
+      "amount": 228140
     },
     {
       "month": "4月",
       "orders": 137,
-      "amount": 246600
+      "amount": 256190
     },
     {
       "month": "5月",
       "orders": 115,
-      "amount": 207000
+      "amount": 215050
     },
     {
       "month": "6月",
       "orders": 98,
-      "amount": 176400
+      "amount": 183260
     },
     {
       "month": "7月",
       "orders": 113,
-      "amount": 203400
+      "amount": 211310
     },
     {
       "month": "8月",
       "orders": 128,
-      "amount": 230400
+      "amount": 239360
     },
     {
       "month": "9月",
       "orders": 109,
-      "amount": 196200
+      "amount": 203830
     },
     {
       "month": "10月",
       "orders": 125,
-      "amount": 225000
+      "amount": 233750
     },
     {
       "month": "11月",
       "orders": 141,
-      "amount": 253800
+      "amount": 263670
     },
     {
       "month": "12月",
       "orders": 125,
-      "amount": 225000
+      "amount": 233470
     }
   ],
   "yearlyOrders": [
     {
       "year": "2022",
-      "orders": 486,
-      "amount": 865080
+      "orders": 90,
+      "amount": 142300
     },
     {
       "year": "2023",
-      "orders": 654,
-      "amount": 1229520
+      "orders": 430,
+      "amount": 652100
     },
     {
       "year": "2024",
-      "orders": 812,
-      "amount": 1583400
+      "orders": 950,
+      "amount": 1531800
     },
     {
       "year": "2025",
-      "orders": 922,
-      "amount": 1842800
+      "orders": 1404,
+      "amount": 2013900
     },
     {
       "year": "2026",
       "orders": 1444,
-      "amount": 2599200
+      "amount": 2700000
     }
   ],
   "orderDynamicList": [
@@ -517,35 +517,35 @@ window.DASHBOARD_DATA = {
   "orderTypeData": [
     {
       "type": "养老护理员",
-      "orders": 1564,
-      "amount": 2955700,
+      "orders": 1572,
+      "amount": 2563200,
       "ratio": 36.4
     },
     {
       "type": "老年人能力评估师",
-      "orders": 1458,
-      "amount": 2687700,
+      "orders": 1429,
+      "amount": 2331000,
       "ratio": 33.1
     },
     {
       "type": "健康照护师",
-      "orders": 784,
-      "amount": 1453500,
+      "orders": 773,
+      "amount": 1260000,
       "ratio": 17.9
     },
     {
       "type": "长期照护师",
-      "orders": 512,
-      "amount": 1023100,
+      "orders": 544,
+      "amount": 885900,
       "ratio": 12.6
     }
   ],
   "headquarters": {
-    "orgName": "叁竹培训总部",
+    "orgName": "总部-长沙",
     "city": "长沙",
     "province": "湖南省",
-    "value": 1057,
-    "students": 16068,
+    "value": 24,
+    "students": 11508,
     "lat": 28.23,
     "lng": 112.94
   },
@@ -553,39 +553,39 @@ window.DASHBOARD_DATA = {
     {
       "name": "郴州",
       "province": "湖南省",
-      "value": 413,
-      "students": 6200,
+      "value": 15,
+      "students": 4000,
       "lat": 25.77,
       "lng": 113.02
     },
     {
       "name": "衡阳",
       "province": "湖南省",
-      "value": 320,
-      "students": 4800,
+      "value": 13,
+      "students": 3400,
       "lat": 26.89,
       "lng": 112.57
     },
     {
       "name": "南昌",
       "province": "江西省",
-      "value": 307,
-      "students": 4600,
+      "value": 14,
+      "students": 3200,
       "lat": 28.68,
       "lng": 115.86
     },
     {
       "name": "赣州",
       "province": "江西省",
-      "value": 227,
-      "students": 3400,
+      "value": 11,
+      "students": 2700,
       "lat": 25.83,
       "lng": 114.94
     },
     {
       "name": "北京",
       "province": "北京市",
-      "value": 173,
+      "value": 22,
       "students": 2600,
       "lat": 39.92,
       "lng": 116.46
@@ -593,18 +593,74 @@ window.DASHBOARD_DATA = {
     {
       "name": "广州",
       "province": "广东省",
-      "value": 203,
-      "students": 3040,
+      "value": 21,
+      "students": 3000,
       "lat": 23.16,
       "lng": 113.23
     },
     {
       "name": "成都",
       "province": "四川省",
-      "value": 167,
+      "value": 18,
       "students": 2500,
       "lat": 30.67,
       "lng": 104.06
+    },
+    {
+      "name": "上海",
+      "province": "上海市",
+      "value": 24,
+      "students": 2200,
+      "lat": 31.23,
+      "lng": 121.47
+    },
+    {
+      "name": "杭州",
+      "province": "浙江省",
+      "value": 20,
+      "students": 1600,
+      "lat": 30.27,
+      "lng": 120.16
+    },
+    {
+      "name": "南京",
+      "province": "江苏省",
+      "value": 16,
+      "students": 1300,
+      "lat": 32.06,
+      "lng": 118.80
+    },
+    {
+      "name": "武汉",
+      "province": "湖北省",
+      "value": 21,
+      "students": 1700,
+      "lat": 30.59,
+      "lng": 114.31
+    },
+    {
+      "name": "西安",
+      "province": "陕西省",
+      "value": 14,
+      "students": 1200,
+      "lat": 34.34,
+      "lng": 108.94
+    },
+    {
+      "name": "重庆",
+      "province": "重庆市",
+      "value": 18,
+      "students": 1300,
+      "lat": 29.56,
+      "lng": 106.55
+    },
+    {
+      "name": "郑州",
+      "province": "河南省",
+      "value": 14,
+      "students": 1000,
+      "lat": 34.75,
+      "lng": 113.62
     }
   ],
   "enrollDynamicList": [
