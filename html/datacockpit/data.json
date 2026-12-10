@@ -244,16 +244,16 @@ window.DASHBOARD_DATA = {
   ],
   "teacherDistribution": [
     {
+      "name": "养老服务师",
+      "teachers": 18
+    },
+    {
       "name": "养老护理员",
       "teachers": 36
     },
     {
       "name": "老年人能力评估师",
       "teachers": 20
-    },
-    {
-      "name": "健康照护师",
-      "teachers": 18
     },
     {
       "name": "长期照护师",
@@ -296,16 +296,16 @@ window.DASHBOARD_DATA = {
   ],
   "courseCategories": [
     {
+      "name": "养老服务师",
+      "value": 76,
+      "students": 1890,
+      "rate": 95
+    },
+    {
       "name": "养老护理员",
       "value": 98,
       "students": 2450,
       "rate": 96
-    },
-    {
-      "name": "健康照护师",
-      "value": 76,
-      "students": 1890,
-      "rate": 95
     },
     {
       "name": "老年人能力评估师",
@@ -334,19 +334,19 @@ window.DASHBOARD_DATA = {
   ],
   "hotCourses": [
     {
-      "name": "养老护理员基础课程",
+      "name": "养老服务师进阶",
       "students": 1256,
       "revenue": 89920
     },
     {
-      "name": "老年人能力评估师",
+      "name": "养老护理员基础课程",
       "students": 892,
-      "revenue": 133800
+      "revenue": 68040
     },
     {
-      "name": "健康照护师进阶",
+      "name": "老年人能力评估师",
       "students": 756,
-      "revenue": 68040
+      "revenue": 133800
     },
     {
       "name": "长期照护师专业",
@@ -354,7 +354,7 @@ window.DASHBOARD_DATA = {
       "revenue": 48870
     },
     {
-      "name": "养老机构管理实务",
+      "name": "养老院长特修",
       "students": 428,
       "revenue": 51360
     }
@@ -458,7 +458,7 @@ window.DASHBOARD_DATA = {
       "status": "paid"
     },
     {
-      "title": "健康照护师题库",
+      "title": "养老服务师题库",
       "orderNo": "OD20261208002",
       "name": "易文燕",
       "city": "郴州市",
@@ -506,7 +506,7 @@ window.DASHBOARD_DATA = {
       "status": "pending"
     },
     {
-      "title": "健康照护师进阶课程",
+      "title": "养老服务师进阶课程",
       "orderNo": "OD20261205008",
       "name": "曹友军",
       "city": "邵阳市",
@@ -528,7 +528,7 @@ window.DASHBOARD_DATA = {
       "ratio": 33.1
     },
     {
-      "type": "健康照护师",
+      "type": "养老服务师",
       "orders": 773,
       "amount": 1260000,
       "ratio": 17.9
@@ -676,7 +676,7 @@ window.DASHBOARD_DATA = {
       "name": "罗婉名",
       "province": "湖南省",
       "city": "郴州",
-      "course": "健康照护师",
+      "course": "养老服务师",
       "progress": 82,
       "time": "2026-12-08 14:25"
     },
@@ -708,7 +708,7 @@ window.DASHBOARD_DATA = {
       "name": "危锦",
       "province": "湖南省",
       "city": "岳阳",
-      "course": "健康照护师",
+      "course": "养老服务师",
       "progress": 77,
       "time": "2026-12-07 14:05"
     },
@@ -772,7 +772,7 @@ window.DASHBOARD_DATA = {
       "name": "唐金花",
       "province": "湖南省",
       "city": "郴州",
-      "course": "健康照护师",
+      "course": "养老服务师",
       "progress": 51,
       "time": "2026-12-04 13:25"
     },
@@ -812,7 +812,7 @@ window.DASHBOARD_DATA = {
       "name": "黎宁",
       "province": "湖南省",
       "city": "岳阳",
-      "course": "健康照护师",
+      "course": "养老服务师",
       "progress": 79,
       "time": "2026-12-01 13:00"
     },
@@ -909,7 +909,7 @@ window.DASHBOARD_DATA = {
       "lastRate": 96.9
     },
     {
-      "type": "健康照护师",
+      "type": "养老服务师",
       "total": 130,
       "pass": 127,
       "rate": 97.7,
@@ -926,11 +926,11 @@ window.DASHBOARD_DATA = {
   "certificateData": {
     "issued": 4856,
     "monthNew": 236,
-    "validRate": 99.8,
+    "pendingIssue": 105,
     "byType": {
       "养老护理员证": 1856,
       "老年人能力评估师证": 1234,
-      "健康照护师证": 986,
+      "养老服务师证": 986,
       "长期照护师证": 780
     }
   },
@@ -948,7 +948,7 @@ window.DASHBOARD_DATA = {
       "correctRate": 100
     },
     {
-      "type": "健康照护师",
+      "type": "养老服务师",
       "count": 19800,
       "ratio": 19.4,
       "correctRate": 100

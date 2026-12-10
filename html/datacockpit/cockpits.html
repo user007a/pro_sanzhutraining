@@ -443,8 +443,8 @@
         var grid = document.getElementById('certificateGrid');
         if (grid) {
             grid.innerHTML = '<div class="cert-card"><div class="cert-value">' + D.certificateData.issued.toLocaleString() + '</div><div class="cert-label">已颁发证书</div></div>'
-                           + '<div class="cert-card"><div class="cert-value">' + D.certificateData.monthNew + '</div><div class="cert-label">本月新增</div></div>'
-                           + '<div class="cert-card"><div class="cert-value">' + D.certificateData.validRate + '%</div><div class="cert-label">证书有效率</div></div>';
+                           + '<div class="cert-card"><div class="cert-value">' + D.certificateData.monthNew + ' <span style="font-size:0.7em;color:#16a34a;vertical-align:middle;">↑</span></div><div class="cert-label">本月新增</div></div>'
+                           + '<div class="cert-card"><div class="cert-value">' + D.certificateData.pendingIssue + '</div><div class="cert-label">待发证</div></div>';
         }
         var rows = document.getElementById('certStatRows');
         if (rows) {
@@ -492,7 +492,7 @@
         c.setOption({
             tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, backgroundColor: 'rgba(255,255,255,0.95)', borderColor: '#e2e8f0', borderWidth: 1, padding: [12,16], textStyle: { color: '#1e293b', fontSize: 13 } },
             grid: { left: '3%', right: '4%', bottom: '10%', top: '10%', containLabel: true },
-            xAxis: { type: 'category', data: D.courseCategories.map(function(i) { return i.name; }), axisLabel: { fontSize: 11, color: '#475569' }, axisLine: { lineStyle: { color: '#e2e8f0' } }, axisTick: { show: false } },
+            xAxis: { type: 'category', data: D.courseCategories.map(function(i) { return i.name; }), axisLabel: { interval: 0, fontSize: 10, lineHeight: 13, color: '#475569', formatter: function(v) { return v.length > 5 ? v.slice(0, 4) + '\n' + v.slice(4) : v; } }, axisLine: { lineStyle: { color: '#e2e8f0' } }, axisTick: { show: false } },
             yAxis: { type: 'value', axisLabel: { fontSize: 11, color: '#64748b' }, axisLine: { show: false }, axisTick: { show: false }, splitLine: { lineStyle: { color: '#f1f5f9', type: 'dashed' } } },
             color: ['#22c55e'],
             series: [{ name: '课程数', type: 'bar', barWidth: '55%', data: D.courseCategories.map(function(i) { return i.value; }),
