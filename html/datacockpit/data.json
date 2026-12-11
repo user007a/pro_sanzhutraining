@@ -162,7 +162,7 @@ window.DASHBOARD_DATA = {
       "unit": "",
       "icon": "fas fa-yen-sign",
       "theme": "theme-order",
-      "decimals": 1,
+      "decimals": 2,
       "isMoney": true
     }
   ],
@@ -173,7 +173,7 @@ window.DASHBOARD_DATA = {
     "totalCourses": 393,
     "totalTeachers": 102,
     "totalOrders": 4318,
-    "totalAmount": 7040100,
+    "totalAmount": 8370200,
     "examPassRate": 97.8,
     "questionBankCount": 102015,
     "certificates": 4856
@@ -204,7 +204,7 @@ window.DASHBOARD_DATA = {
       "trend": "up"
     },
     "totalAmount": {
-      "value": "+34.1%",
+      "value": "+27.4%",
       "trend": "up"
     },
     "examPassRate": {
@@ -425,27 +425,27 @@ window.DASHBOARD_DATA = {
     {
       "year": "2022",
       "orders": 90,
-      "amount": 142300
+      "amount": 162300
     },
     {
       "year": "2023",
       "orders": 430,
-      "amount": 652100
+      "amount": 802100
     },
     {
       "year": "2024",
       "orders": 950,
-      "amount": 1531800
+      "amount": 1871800
     },
     {
       "year": "2025",
       "orders": 1404,
-      "amount": 2013900
+      "amount": 2433900
     },
     {
       "year": "2026",
       "orders": 1444,
-      "amount": 2700000
+      "amount": 3100100
     }
   ],
   "orderDynamicList": [
@@ -518,25 +518,25 @@ window.DASHBOARD_DATA = {
     {
       "type": "养老护理员",
       "orders": 1572,
-      "amount": 2563200,
+      "amount": 3046800,
       "ratio": 36.4
     },
     {
       "type": "老年人能力评估师",
       "orders": 1429,
-      "amount": 2331000,
+      "amount": 2770500,
       "ratio": 33.1
     },
     {
       "type": "养老服务师",
       "orders": 773,
-      "amount": 1260000,
+      "amount": 1498300,
       "ratio": 17.9
     },
     {
       "type": "长期照护师",
       "orders": 544,
-      "amount": 885900,
+      "amount": 1054600,
       "ratio": 12.6
     }
   ],

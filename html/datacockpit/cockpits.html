@@ -694,13 +694,13 @@
         } else if (title === '订单总数') {
             chartId = 'orderCountChart';
             content = '<div class="modal-summary"><div class="modal-summary-item"><div class="modal-summary-value">4,318</div><div class="modal-summary-label">总订单</div></div><div class="modal-summary-item"><div class="modal-summary-value">4,106</div><div class="modal-summary-label">已支付</div></div><div class="modal-summary-item"><div class="modal-summary-value">212</div><div class="modal-summary-label">待支付</div></div></div><div id="' + chartId + '" class="chart-box" style="height:250px;margin:20px 0;"></div><table class="modal-table"><thead><tr><th>年份</th><th>订单数</th><th>金额(万)</th></tr></thead><tbody>';
-            D.yearlyOrders.forEach(function(o) { content += '<tr><td>' + o.year + '年</td><td>' + o.orders.toLocaleString() + '</td><td>' + (o.amount/10000).toFixed(1) + '</td></tr>'; });
+            D.yearlyOrders.forEach(function(o) { content += '<tr><td>' + o.year + '年' + (o.year === '2026' ? '（预估）' : '') + '</td><td>' + o.orders.toLocaleString() + '</td><td>' + (o.amount/10000).toFixed(2) + '</td></tr>'; });
             content += '</tbody></table>';
         } else if (title === '订单金额' || title === '订单金额（万）') {
             chartId = 'orderAmountChart';
             var totalAmt = D.kpiData.totalAmount;
-            content = '<div class="modal-summary"><div class="modal-summary-item"><div class="modal-summary-value">¥' + (totalAmt/10000).toFixed(1) + '万</div><div class="modal-summary-label">历年总金额</div></div><div class="modal-summary-item"><div class="modal-summary-value">¥23.3万</div><div class="modal-summary-label">本月</div></div><div class="modal-summary-item"><div class="modal-summary-value">+34.1%</div><div class="modal-summary-label">同比增长</div></div></div><div id="' + chartId + '" class="chart-box" style="height:250px;margin:20px 0;"></div><table class="modal-table"><thead><tr><th>课程类型</th><th>订单数</th><th>金额(万)</th><th>占比</th></tr></thead><tbody>';
-            D.orderTypeData.forEach(function(o) { content += '<tr><td>' + o.type + '</td><td>' + o.orders.toLocaleString() + '</td><td>' + (o.amount/10000).toFixed(1) + '</td><td>' + o.ratio + '%</td></tr>'; });
+            content = '<div class="modal-summary"><div class="modal-summary-item"><div class="modal-summary-value">¥' + (totalAmt/10000).toFixed(2) + '万</div><div class="modal-summary-label">历年总金额</div></div><div class="modal-summary-item"><div class="modal-summary-value">¥23.3万</div><div class="modal-summary-label">本月</div></div><div class="modal-summary-item"><div class="modal-summary-value">+27.4%</div><div class="modal-summary-label">同比增长</div></div></div><div id="' + chartId + '" class="chart-box" style="height:250px;margin:20px 0;"></div><table class="modal-table"><thead><tr><th>课程类型</th><th>订单数</th><th>金额(万)</th><th>占比</th></tr></thead><tbody>';
+            D.orderTypeData.forEach(function(o) { content += '<tr><td>' + o.type + '</td><td>' + o.orders.toLocaleString() + '</td><td>' + (o.amount/10000).toFixed(2) + '</td><td>' + o.ratio + '%</td></tr>'; });
             content += '</tbody></table>';
         } else {
             content = '<p style="text-align:center;color:#64748b;padding:40px;">暂无详细数据</p>';
